@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><script>(function(){
+function slug(s){
+  try{return s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s+/g,'-');}
+  catch(e){return s.trim().toLowerCase().replace(/[^a-z0-9\s_-]/g,'').replace(/\s+/g,'-');}
+}
+function findHashTarget(hash){
+  if(!hash||hash==='#')return null;
+  var raw=hash.charAt(0)==='#'?hash.slice(1):hash;
+  var dec=raw;
+  try{dec=decodeURIComponent(raw);}catch(e){}
+  var el=document.getElementById(raw)||document.getElementById(dec);
+  if(el)return el;
+  try{
+    if(typeof CSS!=='undefined'&&CSS.escape){
+      el=document.querySelector('[name="'+CSS.escape(raw)+'"]')||
+         document.querySelector('[name="'+CSS.escape(dec)+'"]');
+    }else{
+      var named=document.getElementsByName(raw);
+      if(named&&named.length>0)return named[0];
+    }
+  }catch(e){}
+  if(el)return el;
+  var targetSlug=slug(dec);
+  if(targetSlug){
+    var headings=document.querySelectorAll('h1,h2,h3,h4,h5,h6');
+    for(var i=0;i<headings.length;i++){
+      if(slug(headings[i].textContent||'')===targetSlug)return headings[i];
+    }
+  }
+  return null;
+}
+function getInPageHash(a,href){
+  if(href.charAt(0)==='#')return href;
+  try{
+    var u=new URL(href,window.location.href);
+    if(u.hash&&u.origin===window.location.origin&&u.pathname===window.location.pathname){
+      return u.hash;
+    }
+  }catch(e){}
+  return null;
+}
+function findAnchor(target){
+  var el=target instanceof Element?target:(target&&target.parentElement?target.parentElement:null);
+  return el&&typeof el.closest==='function'?el.closest('a'):null;
+}
+function configureAnchor(a){
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  if(getInPageHash(a,href)!==null)return;
+  var t=a.getAttribute('target');
+  if(!t||t.toLowerCase()!=='_blank'){a.setAttribute('target','_blank');}
+  if(!a.getAttribute('rel')){a.setAttribute('rel','noopener noreferrer');}
+}
+function configureAllAnchors(){
+  var anchors=document.querySelectorAll('a[href]');
+  for(var i=0;i<anchors.length;i++){configureAnchor(anchors[i]);}
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',configureAllAnchors,{once:true});
+}else{
+  configureAllAnchors();
+}
+document.addEventListener('click',function(event){
+  var a=findAnchor(event.target);
+  if(a)configureAnchor(a);
+},{capture:true});
+document.addEventListener('click',function(event){
+  if(event.defaultPrevented)return;
+  var a=findAnchor(event.target);
+  if(!a)return;
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  var hash=getInPageHash(a,href);
+  if(hash===null)return;
+  event.preventDefault();
+  if(hash==='#'){window.scrollTo({top:0,behavior:'smooth'});return;}
+  var targetEl=findHashTarget(hash);
+  if(targetEl){targetEl.scrollIntoView({behavior:'smooth',block:'start'});}
+});
+})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ثانوية ابن كثير — البوابة الإلكترونية الفاخرة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/thin/style.css"><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/light/style.css"><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css"><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css"><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            emerald: {
+              950: '#042219',
+              900: '#073628',
+              800: '#0c4a38',
+              700: '#0f624a',
+              600: '#137c5e',
+              500: '#189a74',
+              100: '#d7f3e9',
+              50: '#effaf6',
+            },
+            gold: {
+              600: '#b47b16',
+              500: '#d49623',
+              400: '#eab342',
+              200: '#f8e3b4',
+              100: '#fcf2da',
+              50: '#fefaf0',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f6f8f7;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .luxury-gradient {
+      background: linear-gradient(135deg, #042219 0%, #093d2e 55%, #0f5742 100%);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #d49623 0%, #eab342 100%);
+    }
+    .card-elevated {
+      background: #ffffff;
+      border: 1px solid rgba(15, 98, 74, 0.10);
+      box-shadow: 0 12px 32px -8px rgba(4, 34, 25, 0.06), 0 4px 12px -2px rgba(4, 34, 25, 0.03);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #eef2f0; }
+    ::-webkit-scrollbar-thumb { background: #b8c9c2; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #0f624a; }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Cairo, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.-bottom-8{bottom:-2rem}.-left-6{left:-1.5rem}.bottom-5{bottom:1.25rem}.left-3{left:0.75rem}.left-5{left:1.25rem}.right-3\.5{right:0.875rem}.top-0{top:0px}.top-1\/2{top:50%}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.mx-3{margin-left:0.75rem;margin-right:0.75rem}.mx-auto{margin-left:auto;margin-right:auto}.my-4{margin-top:1rem;margin-bottom:1rem}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1\.5{margin-top:0.375rem}.mt-12{margin-top:3rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-2\.5{height:0.625rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-full{width:100%}.w-9{width:2.25rem}.max-w-2xl{max-width:42rem}.max-w-7xl{max-width:80rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-24{--tw-translate-y:6rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-100 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249 / var(--tw-divide-opacity, 1))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-emerald-900\/10{border-color:rgb(7 54 40 / 0.1)}.border-gold-200{--tw-border-opacity:1;border-color:rgb(248 227 180 / var(--tw-border-opacity, 1))}.border-gold-400\/30{border-color:rgb(234 179 66 / 0.3)}.border-gold-400\/40{border-color:rgb(234 179 66 / 0.4)}.border-gold-500\/30{border-color:rgb(212 150 35 / 0.3)}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/80{border-color:rgb(226 232 240 / 0.8)}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.border-white\/30{border-color:rgb(255 255 255 / 0.3)}.border-slate-200\/90{border-color:rgb(226 232 240 / 0.9)}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(215 243 233 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(239 250 246 / var(--tw-bg-opacity, 1))}.bg-emerald-900{--tw-bg-opacity:1;background-color:rgb(7 54 40 / var(--tw-bg-opacity, 1))}.bg-gold-100{--tw-bg-opacity:1;background-color:rgb(252 242 218 / var(--tw-bg-opacity, 1))}.bg-gold-50{--tw-bg-opacity:1;background-color:rgb(254 250 240 / var(--tw-bg-opacity, 1))}.bg-gold-500\/20{background-color:rgb(212 150 35 / 0.2)}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-rose-600\/90{background-color:rgb(225 29 72 / 0.9)}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-950\/60{background-color:rgb(2 6 23 / 0.6)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-50\/90{background-color:rgb(248 250 252 / 0.9)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.from-slate-50{--tw-gradient-from:#f8fafc var(--tw-gradient-from-position);--tw-gradient-to:rgb(248 250 252 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-emerald-50\/40{--tw-gradient-to:rgb(239 250 246 / 0.4) var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pl-11{padding-left:2.75rem}.pl-4{padding-left:1rem}.pr-11{padding-right:2.75rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[11px\]{font-size:11px}.text-\[160px\]{font-size:160px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.text-emerald-100\/75{color:rgb(215 243 233 / 0.75)}.text-emerald-100\/85{color:rgb(215 243 233 / 0.85)}.text-emerald-100\/90{color:rgb(215 243 233 / 0.9)}.text-emerald-700{--tw-text-opacity:1;color:rgb(15 98 74 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(12 74 56 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(7 54 40 / var(--tw-text-opacity, 1))}.text-emerald-950{--tw-text-opacity:1;color:rgb(4 34 25 / var(--tw-text-opacity, 1))}.text-gold-200{--tw-text-opacity:1;color:rgb(248 227 180 / var(--tw-text-opacity, 1))}.text-gold-400{--tw-text-opacity:1;color:rgb(234 179 66 / var(--tw-text-opacity, 1))}.text-gold-600{--tw-text-opacity:1;color:rgb(180 123 22 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-white\/5{color:rgb(255 255 255 / 0.05)}.opacity-0{opacity:0}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.selection\:bg-emerald-800 *::selection{--tw-bg-opacity:1;background-color:rgb(12 74 56 / var(--tw-bg-opacity, 1))}.selection\:text-white *::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.selection\:bg-emerald-800::selection{--tw-bg-opacity:1;background-color:rgb(12 74 56 / var(--tw-bg-opacity, 1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:-translate-y-1:hover{--tw-translate-y:-0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-emerald-700:hover{--tw-border-opacity:1;border-color:rgb(15 98 74 / var(--tw-border-opacity, 1))}.hover\:border-gold-500:hover{--tw-border-opacity:1;border-color:rgb(212 150 35 / var(--tw-border-opacity, 1))}.hover\:bg-emerald-800:hover{--tw-bg-opacity:1;background-color:rgb(12 74 56 / var(--tw-bg-opacity, 1))}.hover\:bg-gold-100:hover{--tw-bg-opacity:1;background-color:rgb(252 242 218 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-500:hover{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-600:hover{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/20:hover{background-color:rgb(255 255 255 / 0.2)}.hover\:text-emerald-800:hover{--tw-text-opacity:1;color:rgb(12 74 56 / var(--tw-text-opacity, 1))}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.hover\:brightness-105:hover{--tw-brightness:brightness(1.05);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.hover\:brightness-110:hover{--tw-brightness:brightness(1.1);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-emerald-700:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(15 98 74 / var(--tw-ring-opacity, 1))}.focus\:ring-gold-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(212 150 35 / var(--tw-ring-opacity, 1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:translate-x-\[-4px\]{--tw-translate-x:-4px;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:bg-emerald-900{--tw-bg-opacity:1;background-color:rgb(7 54 40 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:bg-gold-500{--tw-bg-opacity:1;background-color:rgb(212 150 35 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:text-emerald-950{--tw-text-opacity:1;color:rgb(4 34 25 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-gold-400{--tw-text-opacity:1;color:rgb(234 179 66 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:my-8{margin-top:2rem;margin-bottom:2rem}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:self-auto{align-self:auto}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-8{padding-top:2rem;padding-bottom:2rem}.sm\:text-right{text-align:right}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width: 768px){.md\:w-auto{width:auto}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:justify-start{justify-content:flex-start}.md\:justify-end{justify-content:flex-end}}@media (min-width: 1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style></head>
+<body class="min-h-screen flex flex-col selection:bg-emerald-800 selection:text-white">
+
+  <!-- الهيدر العلوي الفاخر -->
+  <header class="luxury-gradient text-white shadow-xl sticky top-0 z-40 border-b border-gold-500/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <!-- شعار المدرسة -->
+        <div class="flex items-center gap-3.5 w-full md:w-auto justify-between md:justify-start">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl gold-gradient text-emerald-950 flex items-center justify-center shadow-lg shrink-0 font-black text-2xl border border-white/30">
+              <i class="ph-duotone ph-graduation-cap text-3xl"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white">ثانوية ابن كثير</h1>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gold-500/20 text-gold-200 border border-gold-400/30">
+                  البوابة الإلكترونية
+                </span>
+              </div>
+              <p class="text-xs text-emerald-100/85 font-medium">منظومة الفصول الدراسية والهيئة التعليمية وتصنيف التميز</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- أزرار التحكم العليا -->
+        <div class="flex flex-wrap items-center justify-center md:justify-end gap-2 w-full md:w-auto">
+          <button type="button" id="btnDownloadStandalone" class="flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition-all active:scale-95">
+            <i class="ph-bold ph-download-simple text-gold-400 text-base"></i>
+            <span>تحميل الموقع للمشاركة (HTML)</span>
+          </button>
+
+          <button type="button" id="btnToggleAdmin" class="flex items-center gap-2 gold-gradient hover:brightness-105 text-emerald-950 font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-md transition-all active:scale-95">
+            <i id="adminBtnIcon" class="ph-bold ph-lock-key text-base"></i>
+            <span id="adminBtnText">دخول الإدارة</span>
+          </button>
+
+          <button type="button" id="btnLogout" class="hidden items-center gap-1.5 bg-rose-600/90 hover:bg-rose-600 text-white font-bold px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition-all active:scale-95">
+            <i class="ph-bold ph-sign-out text-base"></i>
+            <span>خروج</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- شريط حالة الجلسة للمستخدم المسجل -->
+  <div id="sessionBanner" class="hidden bg-white border-b border-emerald-900/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 flex-wrap">
+        <span id="sessionRoleBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900 flex items-center gap-1.5">
+          <i class="ph-fill ph-user-circle text-base"></i>
+          <span>مستخدم</span>
+        </span>
+        <span id="sessionUserName" class="font-extrabold text-slate-900 text-sm sm:text-base"></span>
+        <span id="sessionUserDetails" class="text-xs sm:text-sm text-slate-500 font-semibold"></span>
+      </div>
+      <div id="adminActiveIndicator" class="hidden items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-gold-100 text-gold-600 border border-gold-200">
+        <i class="ph-fill ph-shield-check text-base"></i>
+        <span>وضع الإدارة مفعّل</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ================= 1. شاشة تسجيل الدخول ================= -->
+    <section id="loginView" class="max-w-md mx-auto my-4 sm:my-8 fade-in">
+      <div class="card-elevated rounded-3xl overflow-hidden">
+        <!-- ترويسة بطاقة الدخول -->
+        <div class="luxury-gradient p-6 sm:p-7 text-center text-white relative">
+          <div class="w-16 h-16 rounded-2xl gold-gradient text-emerald-950 flex items-center justify-center mx-auto mb-3 shadow-lg">
+            <i class="ph-duotone ph-identification-card text-4xl"></i>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-black mb-1">تسجيل الدخول الموحد</h2>
+          <p class="text-xs sm:text-sm text-emerald-100/85">خاص بطلاب ومعلمي ثانوية ابن كثير</p>
+        </div>
+
+        <div class="p-6 sm:p-7 space-y-5">
+          <div id="loginErrorBox" class="hidden p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-bold flex items-center gap-2">
+            <i class="ph-fill ph-warning-circle text-lg shrink-0"></i>
+            <span id="loginErrorText">بيانات الدخول غير صحيحة.</span>
+          </div>
+
+          <form id="loginForm" class="space-y-4">
+            <div>
+              <label for="loginIdentifier" class="block text-sm font-bold text-slate-700 mb-1.5">
+                البريد الإلكتروني أو اسم المستخدم
+              </label>
+              <div class="relative">
+                <i class="ph-duotone ph-user-focus absolute right-3.5 top-1/2 -translate-y-1/2 text-emerald-700 text-xl"></i>
+                <input type="text" id="loginIdentifier" required="" autocomplete="username" placeholder="أدخل البريد الإلكتروني أو اسم المستخدم" class="w-full pr-11 pl-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white transition-all">
+              </div>
+            </div>
+
+            <div>
+              <label for="loginPassword" class="block text-sm font-bold text-slate-700 mb-1.5">
+                كلمة السر
+              </label>
+              <div class="relative">
+                <i class="ph-duotone ph-lock-simple absolute right-3.5 top-1/2 -translate-y-1/2 text-emerald-700 text-xl"></i>
+                <input type="password" id="loginPassword" required="" autocomplete="current-password" placeholder="••••••••" class="w-full pr-11 pl-11 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white transition-all">
+                <button type="button" id="toggleLoginPassBtn" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-emerald-800 p-1">
+                  <i id="loginPassEye" class="ph ph-eye text-lg"></i>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-2xl luxury-gradient hover:brightness-110 text-white font-extrabold text-sm sm:text-base shadow-lg transition-all active:scale-[0.99] flex items-center justify-center gap-2">
+              <i class="ph-bold ph-sign-in text-lg text-gold-400"></i>
+              <span>دخول إلى البوابة</span>
+            </button>
+          </form>
+
+          <div class="relative flex py-1 items-center">
+            <div class="flex-grow border-t border-slate-200"></div>
+            <span class="flex-shrink mx-3 text-xs font-bold text-slate-400">أو للهيئة الإدارية</span>
+            <div class="flex-grow border-t border-slate-200"></div>
+          </div>
+
+          <button type="button" id="btnLoginAdminCard" class="w-full py-3 rounded-2xl bg-gold-50 hover:bg-gold-100 text-gold-600 border border-gold-200 font-extrabold text-sm transition-all flex items-center justify-center gap-2">
+            <i class="ph-duotone ph-shield-star text-xl"></i>
+            <span>الدخول كمدير نظام</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. واجهة البوابة بعد تسجيل الدخول ================= -->
+    <section id="portalView" class="hidden space-y-6 fade-in">
+
+      <!-- شريط التبويبات الرئيسية -->
+      <nav class="flex flex-wrap items-center gap-2 bg-white p-2 rounded-2xl border border-slate-200/80 shadow-sm">
+        <button type="button" data-tab="home" class="nav-tab active flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-emerald-900 text-white shadow-sm">
+          <i class="ph-duotone ph-house text-lg"></i>
+          <span>الصفحة الرئيسية</span>
+        </button>
+
+        <button type="button" data-tab="classes" class="nav-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-slate-600 hover:bg-slate-100">
+          <i class="ph-duotone ph-chalkboard-teacher text-lg"></i>
+          <span>الفصول والمعلمون</span>
+        </button>
+
+        <button type="button" data-tab="rankings" class="nav-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-slate-600 hover:bg-slate-100">
+          <i class="ph-duotone ph-trophy text-lg"></i>
+          <span>ترتيب المدرسة</span>
+        </button>
+
+        <button type="button" data-tab="accounts" class="nav-tab admin-only hidden items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-slate-600 hover:bg-slate-100">
+          <i class="ph-duotone ph-users-four text-lg"></i>
+          <span>إدارة حسابات الطلاب والمعلمين</span>
+        </button>
+      </nav>
+
+      <!-- تبويب 1: الصفحة الرئيسية -->
+      <div id="tab-home" class="tab-content space-y-6 fade-in">
+        <!-- بطاقة الترحيب -->
+        <div class="luxury-gradient rounded-3xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+          <div class="relative z-10 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-gold-500/20 text-gold-200 border border-gold-400/30 mb-3">
+              <i class="ph-fill ph-sparkle"></i>
+              <span>مرحباً بك في ثانوية ابن كثير</span>
+            </span>
+            <h2 id="homeWelcomeTitle" class="text-2xl sm:text-3xl font-black mb-2 leading-snug">أهلاً بك في البوابة المدرسية</h2>
+            <p id="homeWelcomeDesc" class="text-sm sm:text-base text-emerald-100/90 leading-relaxed">
+              اختر القسم الذي ترغب في استعراضه أدناه للوصول إلى الفصول الدراسية والمعلمين أو الاطلاع على تصنيف المدرسة في مجالات التميز.
+            </p>
+          </div>
+          <i class="ph-duotone ph-buildings text-[160px] text-white/5 absolute -left-6 -bottom-8 pointer-events-none"></i>
+        </div>
+
+        <!-- بطاقات الاختيار التفاعلية -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- بطاقة الفصول والمعلمين -->
+          <div id="cardNavClasses" class="card-elevated rounded-3xl p-6 cursor-pointer hover:border-emerald-700 hover:-translate-y-1 transition-all group">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-800 group-hover:bg-emerald-900 group-hover:text-white flex items-center justify-center mb-4 transition-colors">
+              <i class="ph-duotone ph-chalkboard-teacher text-3xl"></i>
+            </div>
+            <h3 class="text-lg font-black text-slate-900 mb-1.5">الفصول والمعلمون</h3>
+            <p id="cardClassesSummary" class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-4">
+              استعراض الفصول الدراسية والمعلمين والمواد المسندة ووسائل التواصل.
+            </p>
+            <span class="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-800 group-hover:translate-x-[-4px] transition-transform">
+              <span>فتح القسم</span>
+              <i class="ph-bold ph-arrow-left"></i>
+            </span>
+          </div>
+
+          <!-- بطاقة ترتيب المدرسة -->
+          <div id="cardNavRankings" class="card-elevated rounded-3xl p-6 cursor-pointer hover:border-gold-500 hover:-translate-y-1 transition-all group">
+            <div class="w-14 h-14 rounded-2xl bg-gold-50 text-gold-600 group-hover:bg-gold-500 group-hover:text-emerald-950 flex items-center justify-center mb-4 transition-colors">
+              <i class="ph-duotone ph-trophy text-3xl"></i>
+            </div>
+            <h3 class="text-lg font-black text-slate-900 mb-1.5">ترتيب المدرسة في المجالات</h3>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-4">
+              الاطلاع على مراكز ومؤشرات أداء ثانوية ابن كثير في مختلف المجالات التربوية والتعليمية.
+            </p>
+            <span class="inline-flex items-center gap-1 text-xs font-extrabold text-gold-600 group-hover:translate-x-[-4px] transition-transform">
+              <span>استعراض الترتيب</span>
+              <i class="ph-bold ph-arrow-left"></i>
+            </span>
+          </div>
+
+          <!-- بطاقة الإدارة (تظهر للإدارة فقط) -->
+          <div id="cardNavAccounts" class="admin-only hidden card-elevated rounded-3xl p-6 cursor-pointer hover:border-emerald-700 hover:-translate-y-1 transition-all group">
+            <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-800 group-hover:bg-emerald-900 group-hover:text-gold-400 flex items-center justify-center mb-4 transition-colors">
+              <i class="ph-duotone ph-user-gear text-3xl"></i>
+            </div>
+            <h3 class="text-lg font-black text-slate-900 mb-1.5">إدارة الحسابات والصلاحيات</h3>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-4">
+              إنشاء حسابات الطلاب والمعلمين وتعيين أسماء المستخدمين وكلمات السر والفصول.
+            </p>
+            <span class="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-800 group-hover:translate-x-[-4px] transition-transform">
+              <span>إدارة الحسابات</span>
+              <i class="ph-bold ph-arrow-left"></i>
+            </span>
+          </div>
+        </div>
+
+        <!-- مؤشرات إحصائية حية -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="card-elevated rounded-2xl p-5 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold text-slate-500 mb-1">الفصول الدراسية</p>
+              <p id="statClassesCount" class="text-2xl sm:text-3xl font-black text-emerald-900">3</p>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center">
+              <i class="ph-duotone ph-door-open text-2xl"></i>
+            </div>
+          </div>
+
+          <div class="card-elevated rounded-2xl p-5 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold text-slate-500 mb-1">الهيئة التعليمية</p>
+              <p id="statTeachersCount" class="text-2xl sm:text-3xl font-black text-emerald-700">0</p>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+              <i class="ph-duotone ph-chalkboard-simple text-2xl"></i>
+            </div>
+          </div>
+
+          <div class="card-elevated rounded-2xl p-5 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold text-slate-500 mb-1">الطلاب المسجلون</p>
+              <p id="statStudentsCount" class="text-2xl sm:text-3xl font-black text-slate-800">0</p>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center">
+              <i class="ph-duotone ph-student text-2xl"></i>
+            </div>
+          </div>
+
+          <div class="card-elevated rounded-2xl p-5 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold text-slate-500 mb-1">مجالات الترتيب</p>
+              <p id="statRankingsCount" class="text-2xl sm:text-3xl font-black text-gold-600">2</p>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-gold-50 text-gold-600 flex items-center justify-center">
+              <i class="ph-duotone ph-medal text-2xl"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- تبويب 2: الفصول والمعلمون -->
+      <div id="tab-classes" class="tab-content hidden space-y-5 fade-in">
+        <div class="card-elevated rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+            <div>
+              <h2 class="text-xl font-black text-slate-900">الفصول الدراسية والهيئة التعليمية</h2>
+              <p id="classesSubtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">عرض الفصول الدراسية والمعلمين والمواد الدراسية</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <select id="filterClassSelect" class="px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-700"><option value="ALL">جميع الفصول الدراسية</option><option value="cls-101">أول ثانوي - شعبة 1</option><option value="cls-201">ثاني ثانوي - شعبة 1</option><option value="cls-301">ثالث ثانوي - شعبة 1</option></select>
+
+              <button type="button" id="btnOpenAddClass" class="admin-only hidden items-center gap-1.5 bg-emerald-900 hover:bg-emerald-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-sm transition-all">
+                <i class="ph-bold ph-plus-circle text-base text-gold-400"></i>
+                <span>إضافة فصل</span>
+              </button>
+
+              <button type="button" id="btnOpenAddTeacherFromClasses" class="admin-only hidden items-center gap-1.5 gold-gradient hover:brightness-105 text-emerald-950 font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-sm transition-all">
+                <i class="ph-bold ph-user-plus text-base"></i>
+                <span>إضافة معلم</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="classesListContainer" class="mt-5 space-y-5">
+              <div class="rounded-2xl border border-slate-200/90 overflow-hidden bg-white shadow-sm">
+                <div class="bg-slate-50/90 px-5 py-3.5 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5 flex-wrap">
+                    <div class="w-9 h-9 rounded-xl luxury-gradient text-gold-400 flex items-center justify-center font-bold">
+                      <i class="ph-duotone ph-chalkboard-simple text-xl"></i>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-black text-slate-900">أول ثانوي - شعبة 1</h3>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900">0 معلم</span>
+                    
+                  </div>
+                  
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-right text-sm">
+                    <thead class="bg-white border-b border-slate-100 text-xs font-extrabold text-slate-500">
+                      <tr>
+                        <th class="py-2.5 px-4 w-12">#</th>
+                        <th class="py-2.5 px-4">اسم المعلم</th>
+                        <th class="py-2.5 px-4">المادة الدراسية</th>
+                        <th class="py-2.5 px-4">رقم الجوال</th>
+                        <th class="py-2.5 px-4">البريد الإلكتروني</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100"><tr><td colspan="5" class="py-6 text-center text-xs font-bold text-slate-400">لا يوجد معلمون مسجلون لهذا الفصل حتى الآن.</td></tr></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="rounded-2xl border border-slate-200/90 overflow-hidden bg-white shadow-sm">
+                <div class="bg-slate-50/90 px-5 py-3.5 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5 flex-wrap">
+                    <div class="w-9 h-9 rounded-xl luxury-gradient text-gold-400 flex items-center justify-center font-bold">
+                      <i class="ph-duotone ph-chalkboard-simple text-xl"></i>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-black text-slate-900">ثاني ثانوي - شعبة 1</h3>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900">0 معلم</span>
+                    
+                  </div>
+                  
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-right text-sm">
+                    <thead class="bg-white border-b border-slate-100 text-xs font-extrabold text-slate-500">
+                      <tr>
+                        <th class="py-2.5 px-4 w-12">#</th>
+                        <th class="py-2.5 px-4">اسم المعلم</th>
+                        <th class="py-2.5 px-4">المادة الدراسية</th>
+                        <th class="py-2.5 px-4">رقم الجوال</th>
+                        <th class="py-2.5 px-4">البريد الإلكتروني</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100"><tr><td colspan="5" class="py-6 text-center text-xs font-bold text-slate-400">لا يوجد معلمون مسجلون لهذا الفصل حتى الآن.</td></tr></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="rounded-2xl border border-slate-200/90 overflow-hidden bg-white shadow-sm">
+                <div class="bg-slate-50/90 px-5 py-3.5 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5 flex-wrap">
+                    <div class="w-9 h-9 rounded-xl luxury-gradient text-gold-400 flex items-center justify-center font-bold">
+                      <i class="ph-duotone ph-chalkboard-simple text-xl"></i>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-black text-slate-900">ثالث ثانوي - شعبة 1</h3>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900">0 معلم</span>
+                    
+                  </div>
+                  
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-right text-sm">
+                    <thead class="bg-white border-b border-slate-100 text-xs font-extrabold text-slate-500">
+                      <tr>
+                        <th class="py-2.5 px-4 w-12">#</th>
+                        <th class="py-2.5 px-4">اسم المعلم</th>
+                        <th class="py-2.5 px-4">المادة الدراسية</th>
+                        <th class="py-2.5 px-4">رقم الجوال</th>
+                        <th class="py-2.5 px-4">البريد الإلكتروني</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100"><tr><td colspan="5" class="py-6 text-center text-xs font-bold text-slate-400">لا يوجد معلمون مسجلون لهذا الفصل حتى الآن.</td></tr></tbody>
+                  </table>
+                </div>
+              </div></div>
+        </div>
+      </div>
+
+      <!-- تبويب 3: ترتيب المدرسة -->
+      <div id="tab-rankings" class="tab-content hidden space-y-5 fade-in">
+        <div class="card-elevated rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+            <div>
+              <h2 class="text-xl font-black text-slate-900">ترتيب وتصنيف ثانوية ابن كثير</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">مؤشرات الإنجاز والتميز في المجالات التعليمية والتربوية</p>
+            </div>
+
+            <button type="button" id="btnOpenAddRanking" class="admin-only hidden items-center gap-1.5 bg-emerald-900 hover:bg-emerald-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-sm transition-all self-start sm:self-auto">
+              <i class="ph-bold ph-plus-circle text-base text-gold-400"></i>
+              <span>إضافة مجال ترتيب</span>
+            </button>
+          </div>
+
+          <div id="rankingsGridContainer" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="rounded-2xl p-5 bg-gradient-to-br from-slate-50 to-emerald-50/40 border border-slate-200/90 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-start justify-between gap-3 mb-2">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-10 h-10 rounded-xl gold-gradient text-emerald-950 flex items-center justify-center shrink-0 shadow-sm">
+                        <i class="ph-duotone ph-medal text-2xl"></i>
+                      </div>
+                      <h3 class="text-base font-black text-slate-900">التحصيل الدراسي والاختبارات الوطنية</h3>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-black bg-emerald-900 text-gold-300 shrink-0">95%</span>
+                  </div>
+                  <p class="text-xs sm:text-sm font-extrabold text-emerald-800 mt-2">المركز الأول على مستوى المكتب</p>
+                  <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mt-3">
+                    <div class="h-full luxury-gradient rounded-full transition-all duration-500" style="width:95%"></div>
+                  </div>
+                </div>
+                
+              </div>
+              <div class="rounded-2xl p-5 bg-gradient-to-br from-slate-50 to-emerald-50/40 border border-slate-200/90 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-start justify-between gap-3 mb-2">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-10 h-10 rounded-xl gold-gradient text-emerald-950 flex items-center justify-center shrink-0 shadow-sm">
+                        <i class="ph-duotone ph-medal text-2xl"></i>
+                      </div>
+                      <h3 class="text-base font-black text-slate-900">الانضباط المدرسي والمواظبة</h3>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-black bg-emerald-900 text-gold-300 shrink-0">97%</span>
+                  </div>
+                  <p class="text-xs sm:text-sm font-extrabold text-emerald-800 mt-2">نسبة انضباط متميزة</p>
+                  <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mt-3">
+                    <div class="h-full luxury-gradient rounded-full transition-all duration-500" style="width:97%"></div>
+                  </div>
+                </div>
+                
+              </div></div>
+        </div>
+      </div>
+
+      <!-- تبويب 4: إدارة حسابات الطلاب والمعلمين (للإدارة فقط) -->
+      <div id="tab-accounts" class="tab-content hidden admin-only space-y-6 fade-in">
+        <!-- إدارة حسابات المعلمين -->
+        <div class="card-elevated rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+            <div>
+              <h3 class="text-lg font-black text-slate-900">حسابات المعلمين</h3>
+              <p class="text-xs text-slate-500">يمكن للمعلم تسجيل الدخول باسم المستخدم أو البريد الإلكتروني مع كلمة السر</p>
+            </div>
+            <button type="button" id="btnOpenAddTeacherFromAccounts" class="inline-flex items-center gap-1.5 bg-emerald-900 hover:bg-emerald-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-sm">
+              <i class="ph-bold ph-user-plus text-gold-400"></i>
+              <span>إضافة معلم جديد</span>
+            </button>
+          </div>
+
+          <div class="overflow-x-auto mt-4 rounded-2xl border border-slate-200/80">
+            <table class="w-full text-right text-sm">
+              <thead class="bg-slate-50 text-xs font-extrabold text-slate-600 border-b border-slate-200">
+                <tr>
+                  <th class="py-3 px-4">اسم المعلم</th>
+                  <th class="py-3 px-4">المادة</th>
+                  <th class="py-3 px-4">الفصول المسندة</th>
+                  <th class="py-3 px-4">اسم المستخدم</th>
+                  <th class="py-3 px-4">البريد الإلكتروني</th>
+                  <th class="py-3 px-4">رقم الجوال</th>
+                  <th class="py-3 px-4 text-left">إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="adminTeachersTableBody" class="divide-y divide-slate-100"><tr><td colspan="7" class="py-6 text-center text-xs font-bold text-slate-400">لا يوجد معلمون مسجلون حالياً.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- إدارة حسابات الطلاب -->
+        <div class="card-elevated rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+            <div>
+              <h3 class="text-lg font-black text-slate-900">حسابات الطلاب</h3>
+              <p class="text-xs text-slate-500">يدخل الطالب باسم المستخدم أو البريد الإلكتروني مع كلمة السر ليرى صفه ومعلميه</p>
+            </div>
+            <button type="button" id="btnOpenAddStudent" class="inline-flex items-center gap-1.5 gold-gradient hover:brightness-105 text-emerald-950 font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-sm">
+              <i class="ph-bold ph-student"></i>
+              <span>إضافة طالب جديد</span>
+            </button>
+          </div>
+
+          <div class="overflow-x-auto mt-4 rounded-2xl border border-slate-200/80">
+            <table class="w-full text-right text-sm">
+              <thead class="bg-slate-50 text-xs font-extrabold text-slate-600 border-b border-slate-200">
+                <tr>
+                  <th class="py-3 px-4">اسم الطالب</th>
+                  <th class="py-3 px-4">الصف / الفصل</th>
+                  <th class="py-3 px-4">اسم المستخدم</th>
+                  <th class="py-3 px-4">البريد الإلكتروني</th>
+                  <th class="py-3 px-4 text-left">إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="adminStudentsTableBody" class="divide-y divide-slate-100"><tr><td colspan="5" class="py-6 text-center text-xs font-bold text-slate-400">لا يوجد طلاب مسجلون حالياً.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- الفوتر الفاخر بتوقيع المصمم -->
+  <footer class="luxury-gradient text-white border-t border-gold-500/30 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5 text-center sm:text-right">
+        <i class="ph-duotone ph-graduation-cap text-2xl text-gold-400"></i>
+        <div>
+          <p class="text-sm font-extrabold text-white">ثانوية ابن كثير © 2026</p>
+          <p class="text-xs text-emerald-100/75">جميع الحقوق محفوظة للبوابة الإلكترونية المدرسية</p>
+        </div>
+      </div>
+
+      <div class="px-5 py-2.5 rounded-2xl bg-white/10 border border-gold-400/40 shadow-inner flex items-center gap-2">
+        <i class="ph-duotone ph-pen-nib text-gold-400 text-lg"></i>
+        <span class="text-xs sm:text-sm font-black text-gold-200 tracking-wide">تصميم وإعداد: نايف عايش القرني</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= النوافذ المنبثقة (Modals) ================= -->
+
+  <!-- 1. نافذة كلمة مرور الإدارة -->
+  <div id="adminModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 fade-in">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-gold-100 text-gold-600 flex items-center justify-center">
+            <i class="ph-duotone ph-shield-check text-2xl"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-black text-slate-900">دخول وضع الإدارة</h3>
+            <p class="text-xs text-slate-500">أدخل كلمة مرور الإدارة للمتابعة</p>
+          </div>
+        </div>
+        <button type="button" id="btnCloseAdminModal" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg">
+          <i class="ph-bold ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <form id="adminPassForm" class="mt-4 space-y-4">
+        <div>
+          <label for="adminPassField" class="block text-xs font-extrabold text-slate-700 mb-1.5">كلمة مرور الإدارة</label>
+          <input type="password" id="adminPassField" required="" dir="ltr" placeholder="••••••••••••" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-mono focus:outline-none focus:ring-2 focus:ring-gold-500 focus:bg-white">
+          <p id="adminPassError" class="hidden text-xs font-bold text-rose-600 mt-1.5 flex items-center gap-1">
+            <i class="ph-fill ph-warning-circle"></i>
+            <span>كلمة المرور غير صحيحة.</span>
+          </p>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" id="btnCancelAdminPass" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">إلغاء</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-extrabold luxury-gradient text-white shadow">تفعيل الإدارة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. نافذة النماذج التفاعلية (إضافة/تعديل فصل، معلم، طالب، ترتيب) -->
+  <div id="crudModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto fade-in">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <h3 id="crudModalTitle" class="text-lg font-black text-slate-900"></h3>
+        <button type="button" id="btnCloseCrudModal" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg">
+          <i class="ph-bold ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <form id="crudModalForm" class="mt-4 space-y-4">
+        <div id="crudModalFields" class="space-y-3.5"></div>
+        <div class="flex items-center justify-end gap-2 pt-4 border-t border-slate-100">
+          <button type="button" id="btnCancelCrudModal" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100">إلغاء</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold luxury-gradient text-white shadow-md">حفظ البيانات</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. نافذة تأكيد الحذف المخصصة -->
+  <div id="confirmModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 text-center fade-in">
+      <div class="w-14 h-14 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center mx-auto mb-3">
+        <i class="ph-duotone ph-warning-circle text-3xl"></i>
+      </div>
+      <h3 id="confirmModalTitle" class="text-lg font-black text-slate-900 mb-1.5">تأكيد الحذف</h3>
+      <p id="confirmModalMsg" class="text-xs sm:text-sm text-slate-500 mb-5">هل أنت متأكد من رغبتك في حذف هذا العنصر؟</p>
+      <div class="flex items-center justify-center gap-2.5">
+        <button type="button" id="btnCancelConfirm" class="flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200">إلغاء</button>
+        <button type="button" id="btnAcceptConfirm" class="flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-rose-600 hover:bg-rose-500 shadow">نعم، حذف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- إشعار منبثق -->
+  <div id="toastBox" class="fixed bottom-5 left-5 z-50 transform transition-all duration-300 pointer-events-none translate-y-24 opacity-0">
+    <div class="luxury-gradient text-white px-5 py-3 rounded-2xl shadow-2xl border border-gold-400/30 flex items-center gap-2.5">
+      <i id="toastIcon" class="ph-fill ph-check-circle text-gold-400 text-xl"></i>
+      <span id="toastText" class="text-xs sm:text-sm font-bold">تم تحميل ملف الموقع المستقل مع بياناتك</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const ADMIN_PASSWORD = "Nn12Nn12Nn12";
+      const STORAGE_KEY = "IBN_KATHIR_LUXURY_PORTAL_V2";
+
+      // بيانات مبدئية نظيفة: قائمتا الطلاب والمعلمين تبدآن فارغتين تماماً بدون أي حسابات وهمية
+      const DEFAULT_STATE = {
+        classes: [
+          { id: "cls-101", name: "أول ثانوي - شعبة 1" },
+          { id: "cls-201", name: "ثاني ثانوي - شعبة 1" },
+          { id: "cls-301", name: "ثالث ثانوي - شعبة 1" }
+        ],
+        teachers: [], // { id, name, subject, classIds: [], username, email, phone, passwordHash }
+        students: [], // { id, name, username, email, classId, passwordHash }
+        rankings: [
+          { id: "rnk-1", domain: "التحصيل الدراسي والاختبارات الوطنية", rankText: "المركز الأول على مستوى المكتب", score: 95 },
+          { id: "rnk-2", domain: "الانضباط المدرسي والمواظبة", rankText: "نسبة انضباط متميزة", score: 97 }
+        ]
+      };
+
+      // يتم استبدال هذا السطر تلقائياً عند تحميل ملف HTML للمشاركة
+      const EMBEDDED_INITIAL_DATA = {"classes":[{"id":"cls-101","name":"أول ثانوي - شعبة 1"},{"id":"cls-201","name":"ثاني ثانوي - شعبة 1"},{"id":"cls-301","name":"ثالث ثانوي - شعبة 1"}],"teachers":[],"students":[],"rankings":[{"id":"rnk-1","domain":"التحصيل الدراسي والاختبارات الوطنية","rankText":"المركز الأول على مستوى المكتب","score":95},{"id":"rnk-2","domain":"الانضباط المدرسي والمواظبة","rankText":"نسبة انضباط متميزة","score":97}]};
+
+      let state = loadState();
+      let session = {
+        role: null, // 'student' | 'teacher' | 'admin'
+        user: null,
+        isAdmin: false
+      };
+
+      let currentCrudSubmitHandler = null;
+      let currentConfirmHandler = null;
+
+      // تشفير كلمات السر بـ SHA-256
+      async function hashPassword(plain) {
+        const encoded = new TextEncoder().encode(String(plain));
+        const digest = await crypto.subtle.digest("SHA-256", encoded);
+        return Array.from(new Uint8Array(digest))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return normalizeState(JSON.parse(raw));
+        } catch (_) {}
+        if (EMBEDDED_INITIAL_DATA) return normalizeState(EMBEDDED_INITIAL_DATA);
+        return normalizeState(DEFAULT_STATE);
+      }
+
+      function normalizeState(obj) {
+        return {
+          classes: Array.isArray(obj.classes) ? obj.classes : [],
+          teachers: Array.isArray(obj.teachers) ? obj.teachers : [],
+          students: Array.isArray(obj.students) ? obj.students : [],
+          rankings: Array.isArray(obj.rankings) ? obj.rankings : []
+        };
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+        renderAll();
+      }
+
+      function uid(prefix) {
+        return prefix + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // توليد اسم مستخدم تلقائي عند تركه فارغاً
+      function generateAutoUsername(prefix) {
+        return prefix + Math.floor(1000 + Math.random() * 9000);
+      }
+
+      let toastTimer = null;
+      function showToast(msg, isError = false) {
+        const box = document.getElementById("toastBox");
+        const icon = document.getElementById("toastIcon");
+        const text = document.getElementById("toastText");
+        text.textContent = msg;
+        icon.className = isError
+          ? "ph-fill ph-warning-circle text-rose-400 text-xl"
+          : "ph-fill ph-check-circle text-gold-400 text-xl";
+        box.classList.remove("translate-y-24", "opacity-0");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          box.classList.add("translate-y-24", "opacity-0");
+        }, 3000);
+      }
+
+      // ================= إدارة النوافذ المنبثقة =================
+
+      function openAdminModal() {
+        document.getElementById("adminPassError").classList.add("hidden");
+        const inp = document.getElementById("adminPassField");
+        inp.value = "";
+        const modal = document.getElementById("adminModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        setTimeout(() => inp.focus(), 60);
+      }
+
+      function closeAdminModal() {
+        const modal = document.getElementById("adminModal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      function openCrudModal(title, fieldsHtml, onSubmit) {
+        document.getElementById("crudModalTitle").textContent = title;
+        document.getElementById("crudModalFields").innerHTML = fieldsHtml;
+        currentCrudSubmitHandler = onSubmit;
+        const modal = document.getElementById("crudModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closeCrudModal() {
+        const modal = document.getElementById("crudModal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        currentCrudSubmitHandler = null;
+      }
+
+      function openConfirmModal(title, msg, onConfirm) {
+        document.getElementById("confirmModalTitle").textContent = title;
+        document.getElementById("confirmModalMsg").textContent = msg;
+        currentConfirmHandler = onConfirm;
+        const modal = document.getElementById("confirmModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closeConfirmModal() {
+        const modal = document.getElementById("confirmModal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        currentConfirmHandler = null;
+      }
+
+      document.getElementById("btnCloseAdminModal").addEventListener("click", closeAdminModal);
+      document.getElementById("btnCancelAdminPass").addEventListener("click", closeAdminModal);
+      document.getElementById("btnCloseCrudModal").addEventListener("click", closeCrudModal);
+      document.getElementById("btnCancelCrudModal").addEventListener("click", closeCrudModal);
+      document.getElementById("btnCancelConfirm").addEventListener("click", closeConfirmModal);
+
+      document.getElementById("btnAcceptConfirm").addEventListener("click", () => {
+        if (typeof currentConfirmHandler === "function") currentConfirmHandler();
+        closeConfirmModal();
+      });
+
+      document.getElementById("crudModalForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (typeof currentCrudSubmitHandler === "function") {
+          await currentCrudSubmitHandler();
+        }
+        closeCrudModal();
+      });
+
+      // ================= تسجيل الدخول وصلاحيات الإدارة =================
+
+      document.getElementById("toggleLoginPassBtn").addEventListener("click", () => {
+        const inp = document.getElementById("loginPassword");
+        const eye = document.getElementById("loginPassEye");
+        if (inp.type === "password") {
+          inp.type = "text";
+          eye.className = "ph ph-eye-slash text-lg";
+        } else {
+          inp.type = "password";
+          eye.className = "ph ph-eye text-lg";
+        }
+      });
+
+      document.getElementById("btnLoginAdminCard").addEventListener("click", openAdminModal);
+      document.getElementById("btnToggleAdmin").addEventListener("click", () => {
+        if (session.isAdmin) {
+          session.isAdmin = false;
+          if (session.role === "admin") {
+            logoutUser();
+            return;
+          }
+          updateSessionUI();
+          renderAll();
+          showToast("تم قفل وضع الإدارة");
+        } else {
+          openAdminModal();
+        }
+      });
+
+      document.getElementById("adminPassForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = document.getElementById("adminPassField").value;
+        if (val === ADMIN_PASSWORD) {
+          session.isAdmin = true;
+          if (!session.role) {
+            session.role = "admin";
+            session.user = { name: "مدير النظام — ثانوية ابن كثير" };
+          }
+          closeAdminModal();
+          enterPortal();
+          showToast("تم تفعيل وضع الإدارة بنجاح");
+        } else {
+          document.getElementById("adminPassError").classList.remove("hidden");
+        }
+      });
+
+      // تسجيل دخول الطالب أو المعلم (بالبريد الإلكتروني أو اسم المستخدم + كلمة السر)
+      document.getElementById("loginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById("loginErrorBox");
+        const errText = document.getElementById("loginErrorText");
+        errBox.classList.add("hidden");
+
+        const identifier = document.getElementById("loginIdentifier").value.trim().toLowerCase();
+        const password = document.getElementById("loginPassword").value;
+        if (!identifier || !password) return;
+
+        const passHash = await hashPassword(password);
+
+        // 1. البحث في حسابات الطلاب
+        const studentMatch = state.students.find((s) => {
+          const matchId =
+            (s.username && s.username.toLowerCase() === identifier) ||
+            (s.email && s.email.toLowerCase() === identifier);
+          return matchId && s.passwordHash === passHash;
+        });
+
+        if (studentMatch) {
+          session.role = "student";
+          session.user = studentMatch;
+          enterPortal();
+          // تحديد فصل الطالب تلقائياً
+          const filterSel = document.getElementById("filterClassSelect");
+          if (studentMatch.classId && state.classes.some((c) => c.id === studentMatch.classId)) {
+            filterSel.value = studentMatch.classId;
+          }
+          renderAll();
+          showToast(`أهلاً بك يا ${studentMatch.name}`);
+          return;
+        }
+
+        // 2. البحث في حسابات المعلمين
+        const teacherMatch = state.teachers.find((t) => {
+          const matchId =
+            (t.username && t.username.toLowerCase() === identifier) ||
+            (t.email && t.email.toLowerCase() === identifier);
+          return matchId && t.passwordHash === passHash;
+        });
+
+        if (teacherMatch) {
+          session.role = "teacher";
+          session.user = teacherMatch;
+          enterPortal();
+          const filterSel = document.getElementById("filterClassSelect");
+          if (Array.isArray(teacherMatch.classIds) && teacherMatch.classIds.length === 1) {
+            filterSel.value = teacherMatch.classIds[0];
+          } else {
+            filterSel.value = "ALL";
+          }
+          renderAll();
+          showToast(`أهلاً بك أستاذ ${teacherMatch.name}`);
+          return;
+        }
+
+        // رفض الدخول عند عدم المطابقة
+        errText.textContent = "اسم المستخدم / البريد الإلكتروني أو كلمة السر غير صحيحة.";
+        errBox.classList.remove("hidden");
+      });
+
+      function enterPortal() {
+        document.getElementById("loginView").classList.add("hidden");
+        document.getElementById("portalView").classList.remove("hidden");
+        updateSessionUI();
+        renderAll();
+      }
+
+      function logoutUser() {
+        session = { role: null, user: null, isAdmin: false };
+        document.getElementById("loginForm").reset();
+        document.getElementById("loginErrorBox").classList.add("hidden");
+        document.getElementById("portalView").classList.add("hidden");
+        document.getElementById("sessionBanner").classList.add("hidden");
+        document.getElementById("loginView").classList.remove("hidden");
+        document.getElementById("filterClassSelect").value = "ALL";
+        switchTab("home");
+        updateSessionUI();
+      }
+
+      document.getElementById("btnLogout").addEventListener("click", logoutUser);
+
+      function updateSessionUI() {
+        const banner = document.getElementById("sessionBanner");
+        const badge = document.getElementById("sessionRoleBadge");
+        const nameEl = document.getElementById("sessionUserName");
+        const detailsEl = document.getElementById("sessionUserDetails");
+        const adminPill = document.getElementById("adminActiveIndicator");
+        const logoutBtn = document.getElementById("btnLogout");
+        const adminBtnText = document.getElementById("adminBtnText");
+        const adminBtnIcon = document.getElementById("adminBtnIcon");
+        const adminOnlyNodes = document.querySelectorAll(".admin-only");
+
+        if (session.role || session.isAdmin) {
+          banner.classList.remove("hidden");
+          logoutBtn.classList.remove("hidden");
+          logoutBtn.classList.add("inline-flex");
+        } else {
+          banner.classList.add("hidden");
+          logoutBtn.classList.add("hidden");
+          logoutBtn.classList.remove("inline-flex");
+        }
+
+        if (session.role === "student" && session.user) {
+          const cls = state.classes.find((c) => c.id === session.user.classId);
+          const className = cls ? cls.name : "غير محدد";
+          badge.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900 flex items-center gap-1.5";
+          badge.innerHTML = '<i class="ph-fill ph-student text-base"></i><span>حساب طالب</span>';
+          nameEl.textContent = session.user.name;
+          detailsEl.textContent = `• الصف الدراسي: ${className} • المستخدم: ${session.user.username}`;
+          document.getElementById("homeWelcomeTitle").textContent = `أهلاً بك، ${session.user.name}`;
+          document.getElementById("homeWelcomeDesc").textContent = `أنت مسجل في (${className}). يمكنك استعراض معلمي صفك وموادهم الدراسية أو الاطلاع على ترتيب المدرسة.`;
+          document.getElementById("cardClassesSummary").textContent = `عرض معلمي صفك (${className}) والمواد الدراسية ووسائل التواصل.`;
+        } else if (session.role === "teacher" && session.user) {
+          const assignedNames = (session.user.classIds || [])
+            .map((cid) => state.classes.find((c) => c.id === cid)?.name)
+            .filter(Boolean);
+          badge.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-gold-100 text-gold-600 flex items-center gap-1.5";
+          badge.innerHTML = '<i class="ph-fill ph-chalkboard-teacher text-base"></i><span>حساب معلم</span>';
+          nameEl.textContent = session.user.name;
+          detailsEl.textContent = `• المادة: ${session.user.subject} • الفصول: ${assignedNames.length ? assignedNames.join("، ") : "غير محددة"}`;
+          document.getElementById("homeWelcomeTitle").textContent = `أهلاً بك أستاذ ${session.user.name}`;
+          document.getElementById("homeWelcomeDesc").textContent = `مادة (${session.user.subject}) — الفصول المسندة إليك: ${assignedNames.length ? assignedNames.join("، ") : "لم تُسند فصول بعد"}.`;
+          document.getElementById("cardClassesSummary").textContent = "استعراض الفصول المسندة إليك وزملائك المعلمين في المدرسة.";
+        } else if (session.isAdmin) {
+          badge.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-900 text-gold-300 flex items-center gap-1.5";
+          badge.innerHTML = '<i class="ph-fill ph-shield-star text-base"></i><span>الإدارة المدرسية</span>';
+          nameEl.textContent = "مدير النظام — ثانوية ابن كثير";
+          detailsEl.textContent = "• صلاحيات كاملة لإدارة الفصول والمعلمين والطلاب وترتيب المدرسة";
+          document.getElementById("homeWelcomeTitle").textContent = "لوحة تحكم إدارة ثانوية ابن كثير";
+          document.getElementById("homeWelcomeDesc").textContent = "يمكنك إدارة الفصول الدراسية، إضافة حسابات المعلمين والطلاب، وتحديث مجالات ترتيب المدرسة وتصدير الموقع للمشاركة.";
+        }
+
+        if (session.isAdmin) {
+          adminBtnText.textContent = "قفل الإدارة";
+          adminBtnIcon.className = "ph-bold ph-lock-simple text-base";
+          adminPill.classList.remove("hidden");
+          adminPill.classList.add("inline-flex");
+          adminOnlyNodes.forEach((el) => {
+            el.classList.remove("hidden");
+            if (el.tagName === "BUTTON") el.classList.add("inline-flex");
+          });
+        } else {
+          adminBtnText.textContent = "دخول الإدارة";
+          adminBtnIcon.className = "ph-bold ph-lock-key text-base";
+          adminPill.classList.add("hidden");
+          adminPill.classList.remove("inline-flex");
+          adminOnlyNodes.forEach((el) => {
+            el.classList.add("hidden");
+            el.classList.remove("inline-flex");
+          });
+        }
+      }
+
+      // ================= التنقل بين التبويبات =================
+
+      function switchTab(tabName) {
+        if (tabName === "accounts" && !session.isAdmin) return;
+        document.querySelectorAll(".nav-tab").forEach((btn) => {
+          const active = btn.dataset.tab === tabName;
+          if (active) {
+            btn.classList.add("bg-emerald-900", "text-white", "shadow-sm");
+            btn.classList.remove("text-slate-600", "hover:bg-slate-100");
+          } else {
+            btn.classList.remove("bg-emerald-900", "text-white", "shadow-sm");
+            btn.classList.add("text-slate-600", "hover:bg-slate-100");
+          }
+        });
+        document.querySelectorAll(".tab-content").forEach((panel) => {
+          panel.classList.toggle("hidden", panel.id !== "tab-" + tabName);
+        });
+      }
+
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById("cardNavClasses").addEventListener("click", () => switchTab("classes"));
+      document.getElementById("cardNavRankings").addEventListener("click", () => switchTab("rankings"));
+      document.getElementById("cardNavAccounts").addEventListener("click", () => switchTab("accounts"));
+      document.getElementById("filterClassSelect").addEventListener("change", renderClassesSection);
+
+      // ================= عمليات الإدارة (الفصول، المعلمون، الطلاب، الترتيب) =================
+
+      // 1. إضافة فصل
+      document.getElementById("btnOpenAddClass").addEventListener("click", () => {
+        if (!session.isAdmin) return;
+        openCrudModal(
+          "إضافة فصل دراسي جديد",
+          `<div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1.5">اسم الفصل الدراسي <span class="text-rose-500">*</span></label>
+            <input type="text" id="inpClassName" required placeholder="مثال: أول ثانوي - شعبة 2" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold" />
+          </div>`,
+          () => {
+            const name = document.getElementById("inpClassName").value.trim();
+            if (!name) return;
+            state.classes.push({ id: uid("cls"), name });
+            saveState();
+            showToast("تمت إضافة الفصل الدراسي");
+          }
+        );
+      });
+
+      // 2. إضافة / تعديل معلم
+      function openTeacherFormModal(existingTeacher = null) {
+        if (!session.isAdmin) return;
+        if (!state.classes.length) {
+          showToast("يرجى إضافة فصل دراسي أولاً", true);
+          return;
+        }
+        const selectedIds = existingTeacher ? (existingTeacher.classIds || []) : [state.classes[0].id];
+        const checkboxesHtml = state.classes
+          .map(
+            (c) => `
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer hover:bg-emerald-50/60">
+              <input type="checkbox" name="teacherClasses" value="${escapeHtml(c.id)}" ${selectedIds.includes(c.id) ? "checked" : ""} class="w-4 h-4 accent-emerald-800" />
+              <span class="text-xs font-bold text-slate-800">${escapeHtml(c.name)}</span>
+            </label>`
+          )
+          .join("");
+
+        openCrudModal(
+          existingTeacher ? "تعديل بيانات المعلم" : "إضافة معلم جديد وتعيين حسابه",
+          `
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">اسم المعلم الكامل <span class="text-rose-500">*</span></label>
+            <input type="text" id="inpTchName" required value="${escapeHtml(existingTeacher?.name || "")}" placeholder="مثال: أ. محمد بن صالح الزهراني" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">المادة الدراسية <span class="text-rose-500">*</span></label>
+            <input type="text" id="inpTchSubject" required value="${escapeHtml(existingTeacher?.subject || "")}" placeholder="مثال: الرياضيات / الفيزياء" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1.5">الفصول المسندة للمعلم <span class="text-rose-500">*</span></label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-36 overflow-y-auto p-1">${checkboxesHtml}</div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">اسم المستخدم للدخول <span class="text-slate-400 font-normal">(يُولد تلقائياً إن تُرك فارغاً)</span></label>
+              <input type="text" id="inpTchUsername" dir="ltr" value="${escapeHtml(existingTeacher?.username || "")}" placeholder="teacher101" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-left font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">كلمة سر الدخول ${existingTeacher ? '<span class="text-slate-400 font-normal">(اتركها فارغة للإبقاء)</span>' : '<span class="text-rose-500">*</span>'}</label>
+              <input type="text" id="inpTchPassword" dir="ltr" ${existingTeacher ? "" : "required"} placeholder="••••••••" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-left font-mono" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">رقم الجوال <span class="text-slate-400 font-normal">(اختياري)</span></label>
+              <input type="text" id="inpTchPhone" dir="ltr" value="${escapeHtml(existingTeacher?.phone || "")}" placeholder="05xxxxxxxx" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-left" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">البريد الإلكتروني <span class="text-slate-400 font-normal">(اختياري)</span></label>
+              <input type="email" id="inpTchEmail" dir="ltr" value="${escapeHtml(existingTeacher?.email || "")}" placeholder="teacher@school.edu.sa" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-left" />
+            </div>
+          </div>
+          `,
+          async () => {
+            const name = document.getElementById("inpTchName").value.trim();
+            const subject = document.getElementById("inpTchSubject").value.trim();
+            const checkedBoxes = [...document.querySelectorAll('input[name="teacherClasses"]:checked')];
+            const classIds = checkedBoxes.map((cb) => cb.value);
+            if (!name || !subject) return;
+            if (!classIds.length) {
+              showToast("يرجى اختيار فصل واحد على الأقل للمعلم", true);
+              return;
+            }
+
+            let username = document.getElementById("inpTchUsername").value.trim();
+            if (!username) {
+              username = existingTeacher?.username || generateAutoUsername("tch_");
+            }
+            const rawPass = document.getElementById("inpTchPassword").value;
+            const phone = document.getElementById("inpTchPhone").value.trim();
+            const email = document.getElementById("inpTchEmail").value.trim();
+
+            const passwordHash = rawPass
+              ? await hashPassword(rawPass)
+              : existingTeacher?.passwordHash || (await hashPassword("123456"));
+
+            if (existingTeacher) {
+              existingTeacher.name = name;
+              existingTeacher.subject = subject;
+              existingTeacher.classIds = classIds;
+              existingTeacher.username = username;
+              existingTeacher.phone = phone;
+              existingTeacher.email = email;
+              existingTeacher.passwordHash = passwordHash;
+              showToast("تم تحديث بيانات المعلم");
+            } else {
+              state.teachers.push({
+                id: uid("tch"),
+                name,
+                subject,
+                classIds,
+                username,
+                phone,
+                email,
+                passwordHash
+              });
+              showToast(`تمت إضافة المعلم (اسم المستخدم: ${username})`);
+            }
+            saveState();
+          }
+        );
+      }
+
+      document.getElementById("btnOpenAddTeacherFromClasses").addEventListener("click", () => openTeacherFormModal(null));
+      document.getElementById("btnOpenAddTeacherFromAccounts").addEventListener("click", () => openTeacherFormModal(null));
+
+      // 3. إضافة / تعديل طالب
+      function openStudentFormModal(existingStudent = null) {
+        if (!session.isAdmin) return;
+        if (!state.classes.length) {
+          showToast("يرجى إضافة فصل دراسي أولاً", true);
+          return;
+        }
+        const classOptions = state.classes
+          .map(
+            (c) =>
+              `<option value="${escapeHtml(c.id)}" ${existingStudent?.classId === c.id ? "selected" : ""}>${escapeHtml(c.name)}</option>`
+          )
+          .join("");
+
+        openCrudModal(
+          existingStudent ? "تعديل حساب الطالب" : "إضافة حساب طالب جديد",
+          `
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">اسم الطالب الثلاثي <span class="text-rose-500">*</span></label>
+            <input type="text" id="inpStuName" required value="${escapeHtml(existingStudent?.name || "")}" placeholder="مثال: عبدالله بن فهد القحطاني" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">الصف / الفصل الدراسي <span class="text-rose-500">*</span></label>
+            <select id="inpStuClass" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold">${classOptions}</select>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">اسم المستخدم <span class="text-rose-500">*</span></label>
+              <input type="text" id="inpStuUsername" dir="ltr" required value="${escapeHtml(existingStudent?.username || generateAutoUsername("std_"))}" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-left font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">كلمة السر ${existingStudent ? '<span class="text-slate-400 font-normal">(اتركها فارغة للإبقاء)</span>' : '<span class="text-rose-500">*</span>'}</label>
+              <input type="text" id="inpStuPassword" dir="ltr" ${existingStudent ? "" : "required"} placeholder="••••••••" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-left font-mono" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">البريد الإلكتروني <span class="text-slate-400 font-normal">(اختياري)</span></label>
+            <input type="email" id="inpStuEmail" dir="ltr" value="${escapeHtml(existingStudent?.email || "")}" placeholder="student@school.edu.sa" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-left" />
+          </div>
+          `,
+          async () => {
+            const name = document.getElementById("inpStuName").value.trim();
+            const classId = document.getElementById("inpStuClass").value;
+            const username = document.getElementById("inpStuUsername").value.trim();
+            const email = document.getElementById("inpStuEmail").value.trim();
+            const rawPass = document.getElementById("inpStuPassword").value;
+            if (!name || !username) return;
+
+            const passwordHash = rawPass
+              ? await hashPassword(rawPass)
+              : existingStudent?.passwordHash || (await hashPassword("123456"));
+
+            if (existingStudent) {
+              existingStudent.name = name;
+              existingStudent.classId = classId;
+              existingStudent.username = username;
+              existingStudent.email = email;
+              existingStudent.passwordHash = passwordHash;
+              showToast("تم تحديث حساب الطالب");
+            } else {
+              state.students.push({
+                id: uid("stu"),
+                name,
+                classId,
+                username,
+                email,
+                passwordHash
+              });
+              showToast("تم إنشاء حساب الطالب بنجاح");
+            }
+            saveState();
+          }
+        );
+      }
+
+      document.getElementById("btnOpenAddStudent").addEventListener("click", () => openStudentFormModal(null));
+
+      // 4. إضافة مجال ترتيب المدرسة
+      document.getElementById("btnOpenAddRanking").addEventListener("click", () => {
+        if (!session.isAdmin) return;
+        openCrudModal(
+          "إضافة مجال ترتيب للمدرسة",
+          `
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">اسم المجال <span class="text-rose-500">*</span></label>
+            <input type="text" id="inpRnkDomain" required placeholder="مثال: الأنشطة الطلابية والمسابقات العلمية" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">وصف المركز / التصنيف <span class="text-rose-500">*</span></label>
+            <input type="text" id="inpRnkText" required placeholder="مثال: المركز الأول على مستوى الإدارة التعليمية" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">النسبة المئوية (من 0 إلى 100) <span class="text-rose-500">*</span></label>
+            <input type="number" id="inpRnkScore" min="0" max="100" value="92" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold" />
+          </div>
+          `,
+          () => {
+            const domain = document.getElementById("inpRnkDomain").value.trim();
+            const rankText = document.getElementById("inpRnkText").value.trim();
+            const score = Math.min(100, Math.max(0, Number(document.getElementById("inpRnkScore").value) || 0));
+            if (!domain || !rankText) return;
+            state.rankings.push({ id: uid("rnk"), domain, rankText, score });
+            saveState();
+            showToast("تمت إضافة مجال الترتيب");
+          }
+        );
+      });
+
+      // مستمع موحد لأزرار التعديل والحذف في الجداول والبطاقات
+      document.addEventListener("click", (e) => {
+        if (!session.isAdmin) return;
+        const btn = e.target.closest("[data-act]");
+        if (!btn) return;
+        const act = btn.dataset.act;
+        const id = btn.dataset.id;
+
+        if (act === "edit-class") {
+          const cls = state.classes.find((c) => c.id === id);
+          if (!cls) return;
+          openCrudModal(
+            "تعديل اسم الفصل الدراسي",
+            `<div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1.5">اسم الفصل</label>
+              <input type="text" id="inpClassName" required value="${escapeHtml(cls.name)}" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold" />
+            </div>`,
+            () => {
+              const newName = document.getElementById("inpClassName").value.trim();
+              if (newName) cls.name = newName;
+              saveState();
+              showToast("تم تحديث اسم الفصل");
+            }
+          );
+        } else if (act === "delete-class") {
+          openConfirmModal("حذف الفصل الدراسي", "هل أنت متأكد من حذف هذا الفصل؟", () => {
+            state.classes = state.classes.filter((c) => c.id !== id);
+            state.teachers.forEach((t) => {
+              if (Array.isArray(t.classIds)) t.classIds = t.classIds.filter((cid) => cid !== id);
+            });
+            saveState();
+            showToast("تم حذف الفصل");
+          });
+        } else if (act === "edit-teacher") {
+          const tch = state.teachers.find((t) => t.id === id);
+          if (tch) openTeacherFormModal(tch);
+        } else if (act === "delete-teacher") {
+          openConfirmModal("حذف حساب المعلم", "هل تريد حذف هذا المعلم نهائياً؟", () => {
+            state.teachers = state.teachers.filter((t) => t.id !== id);
+            saveState();
+            showToast("تم حذف المعلم");
+          });
+        } else if (act === "edit-student") {
+          const stu = state.students.find((s) => s.id === id);
+          if (stu) openStudentFormModal(stu);
+        } else if (act === "delete-student") {
+          openConfirmModal("حذف حساب الطالب", "هل تريد حذف حساب هذا الطالب نهائياً؟", () => {
+            state.students = state.students.filter((s) => s.id !== id);
+            saveState();
+            showToast("تم حذف الطالب");
+          });
+        } else if (act === "edit-ranking") {
+          const rnk = state.rankings.find((r) => r.id === id);
+          if (!rnk) return;
+          openCrudModal(
+            "تعديل مجال الترتيب",
+            `
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">اسم المجال</label>
+              <input type="text" id="inpRnkDomain" required value="${escapeHtml(rnk.domain)}" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">وصف المركز / التصنيف</label>
+              <input type="text" id="inpRnkText" required value="${escapeHtml(rnk.rankText)}" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">النسبة المئوية (0 - 100)</label>
+              <input type="number" id="inpRnkScore" min="0" max="100" value="${escapeHtml(rnk.score)}" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold" />
+            </div>
+            `,
+            () => {
+              rnk.domain = document.getElementById("inpRnkDomain").value.trim() || rnk.domain;
+              rnk.rankText = document.getElementById("inpRnkText").value.trim() || rnk.rankText;
+              rnk.score = Math.min(100, Math.max(0, Number(document.getElementById("inpRnkScore").value) || 0));
+              saveState();
+              showToast("تم تحديث مجال الترتيب");
+            }
+          );
+        } else if (act === "delete-ranking") {
+          openConfirmModal("حذف مجال الترتيب", "هل تريد حذف هذا المجال؟", () => {
+            state.rankings = state.rankings.filter((r) => r.id !== id);
+            saveState();
+            showToast("تم حذف المجال");
+          });
+        }
+      });
+
+      // ================= العرض والتحديث البصري =================
+
+      function renderStats() {
+        document.getElementById("statClassesCount").textContent = state.classes.length;
+        document.getElementById("statTeachersCount").textContent = state.teachers.length;
+        document.getElementById("statStudentsCount").textContent = state.students.length;
+        document.getElementById("statRankingsCount").textContent = state.rankings.length;
+      }
+
+      function renderFilterOptions() {
+        const sel = document.getElementById("filterClassSelect");
+        const prev = sel.value;
+        sel.innerHTML =
+          '<option value="ALL">جميع الفصول الدراسية</option>' +
+          state.classes.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join("");
+        if ([...sel.options].some((o) => o.value === prev)) {
+          sel.value = prev;
+        }
+      }
+
+      function renderClassesSection() {
+        const container = document.getElementById("classesListContainer");
+        const subtitle = document.getElementById("classesSubtitle");
+        const filterVal = document.getElementById("filterClassSelect").value;
+
+        if (session.role === "student" && session.user) {
+          const cls = state.classes.find((c) => c.id === session.user.classId);
+          subtitle.textContent = cls
+            ? `صفك الدراسي: ${cls.name} — يمكنك التبديل لعرض بقية الفصول`
+            : "عرض الفصول والمعلمين والمواد الدراسية";
+        } else if (session.role === "teacher" && session.user) {
+          subtitle.textContent = `مادة (${session.user.subject}) — استعراض الفصول والهيئة التعليمية`;
+        } else {
+          subtitle.textContent = "عرض الفصول الدراسية والمعلمين والمواد الدراسية";
+        }
+
+        const visibleClasses =
+          filterVal === "ALL" ? state.classes : state.classes.filter((c) => c.id === filterVal);
+
+        if (!visibleClasses.length) {
+          container.innerHTML = `
+            <div class="p-10 text-center bg-slate-50 rounded-2xl border border-dashed border-slate-200">
+              <i class="ph-duotone ph-chalkboard text-4xl text-slate-400 mb-2"></i>
+              <p class="text-sm font-bold text-slate-500">لا توجد فصول دراسية مضافة حالياً.</p>
+            </div>`;
+          return;
+        }
+
+        container.innerHTML = visibleClasses
+          .map((cls) => {
+            const classTeachers = state.teachers.filter(
+              (t) => Array.isArray(t.classIds) && t.classIds.includes(cls.id)
+            );
+            const isStudentOwnClass = session.role === "student" && session.user?.classId === cls.id;
+            const isTeacherAssignedClass =
+              session.role === "teacher" &&
+              Array.isArray(session.user?.classIds) &&
+              session.user.classIds.includes(cls.id);
+
+            const highlightBadge = isStudentOwnClass
+              ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-gold-100 text-gold-600 border border-gold-200">صفك الدراسي</span>'
+              : isTeacherAssignedClass
+              ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-900">فصل مسند إليك</span>'
+              : "";
+
+            const adminClassBtns = session.isAdmin
+              ? `<div class="flex items-center gap-1.5">
+                  <button type="button" data-act="edit-class" data-id="${escapeHtml(cls.id)}" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">تعديل</button>
+                  <button type="button" data-act="delete-class" data-id="${escapeHtml(cls.id)}" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100">حذف</button>
+                </div>`
+              : "";
+
+            const rowsHtml = classTeachers.length
+              ? classTeachers
+                  .map((t, idx) => {
+                    const phoneDisplay = t.phone
+                      ? `<a href="tel:${escapeHtml(t.phone)}" dir="ltr" class="font-bold text-emerald-800 hover:underline">${escapeHtml(t.phone)}</a>`
+                      : '<span class="text-xs text-slate-400 italic">غير مسجل</span>';
+                    const emailDisplay = t.email
+                      ? `<a href="mailto:${escapeHtml(t.email)}" dir="ltr" class="font-semibold text-slate-700 hover:text-emerald-800 hover:underline">${escapeHtml(t.email)}</a>`
+                      : '<span class="text-xs text-slate-400 italic">غير مسجل</span>';
+
+                    const adminRowActions = session.isAdmin
+                      ? `<td class="py-3 px-4 text-left">
+                          <div class="inline-flex items-center gap-1.5">
+                            <button type="button" data-act="edit-teacher" data-id="${escapeHtml(t.id)}" class="p-1.5 rounded-lg text-slate-500 hover:text-emerald-800 hover:bg-emerald-50" title="تعديل">
+                              <i class="ph-bold ph-pencil-simple"></i>
+                            </button>
+                            <button type="button" data-act="delete-teacher" data-id="${escapeHtml(t.id)}" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50" title="حذف">
+                              <i class="ph-bold ph-trash"></i>
+                            </button>
+                          </div>
+                        </td>`
+                      : "";
+
+                    return `
+                      <tr class="hover:bg-emerald-50/30 transition-colors">
+                        <td class="py-3 px-4 text-xs font-bold text-slate-400">${idx + 1}</td>
+                        <td class="py-3 px-4 font-extrabold text-slate-900">${escapeHtml(t.name)}</td>
+                        <td class="py-3 px-4">
+                          <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-50 text-emerald-900 border border-emerald-200/70">
+                            ${escapeHtml(t.subject)}
+                          </span>
+                        </td>
+                        <td class="py-3 px-4">${phoneDisplay}</td>
+                        <td class="py-3 px-4">${emailDisplay}</td>
+                        ${adminRowActions}
+                      </tr>`;
+                  })
+                  .join("")
+              : `<tr><td colspan="${session.isAdmin ? 6 : 5}" class="py-6 text-center text-xs font-bold text-slate-400">لا يوجد معلمون مسجلون لهذا الفصل حتى الآن.</td></tr>`;
+
+            return `
+              <div class="rounded-2xl border ${isStudentOwnClass ? "border-gold-400 ring-2 ring-gold-200/60" : "border-slate-200/90"} overflow-hidden bg-white shadow-sm">
+                <div class="bg-slate-50/90 px-5 py-3.5 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5 flex-wrap">
+                    <div class="w-9 h-9 rounded-xl luxury-gradient text-gold-400 flex items-center justify-center font-bold">
+                      <i class="ph-duotone ph-chalkboard-simple text-xl"></i>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-black text-slate-900">${escapeHtml(cls.name)}</h3>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900">${classTeachers.length} معلم</span>
+                    ${highlightBadge}
+                  </div>
+                  ${adminClassBtns}
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-right text-sm">
+                    <thead class="bg-white border-b border-slate-100 text-xs font-extrabold text-slate-500">
+                      <tr>
+                        <th class="py-2.5 px-4 w-12">#</th>
+                        <th class="py-2.5 px-4">اسم المعلم</th>
+                        <th class="py-2.5 px-4">المادة الدراسية</th>
+                        <th class="py-2.5 px-4">رقم الجوال</th>
+                        <th class="py-2.5 px-4">البريد الإلكتروني</th>
+                        ${session.isAdmin ? '<th class="py-2.5 px-4 text-left">إجراءات</th>' : ""}
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">${rowsHtml}</tbody>
+                  </table>
+                </div>
+              </div>`;
+          })
+          .join("");
+      }
+
+      function renderRankingsSection() {
+        const grid = document.getElementById("rankingsGridContainer");
+        if (!state.rankings.length) {
+          grid.innerHTML = `
+            <div class="col-span-full p-10 text-center bg-slate-50 rounded-2xl border border-dashed border-slate-200">
+              <i class="ph-duotone ph-trophy text-4xl text-slate-400 mb-2"></i>
+              <p class="text-sm font-bold text-slate-500">لم تُضف مجالات ترتيب للمدرسة بعد.</p>
+            </div>`;
+          return;
+        }
+
+        grid.innerHTML = state.rankings
+          .map((r) => {
+            const pct = Math.min(100, Math.max(0, Number(r.score) || 0));
+            const adminBtns = session.isAdmin
+              ? `<div class="flex items-center gap-2 mt-4 pt-3 border-t border-slate-200/70">
+                  <button type="button" data-act="edit-ranking" data-id="${escapeHtml(r.id)}" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">تعديل</button>
+                  <button type="button" data-act="delete-ranking" data-id="${escapeHtml(r.id)}" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100">حذف</button>
+                </div>`
+              : "";
+
+            return `
+              <div class="rounded-2xl p-5 bg-gradient-to-br from-slate-50 to-emerald-50/40 border border-slate-200/90 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-start justify-between gap-3 mb-2">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-10 h-10 rounded-xl gold-gradient text-emerald-950 flex items-center justify-center shrink-0 shadow-sm">
+                        <i class="ph-duotone ph-medal text-2xl"></i>
+                      </div>
+                      <h3 class="text-base font-black text-slate-900">${escapeHtml(r.domain)}</h3>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-black bg-emerald-900 text-gold-300 shrink-0">${pct}%</span>
+                  </div>
+                  <p class="text-xs sm:text-sm font-extrabold text-emerald-800 mt-2">${escapeHtml(r.rankText)}</p>
+                  <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mt-3">
+                    <div class="h-full luxury-gradient rounded-full transition-all duration-500" style="width:${pct}%"></div>
+                  </div>
+                </div>
+                ${adminBtns}
+              </div>`;
+          })
+          .join("");
+      }
+
+      function renderAdminAccountsTables() {
+        // جدول المعلمين للإدارة
+        const tchBody = document.getElementById("adminTeachersTableBody");
+        if (!state.teachers.length) {
+          tchBody.innerHTML = '<tr><td colspan="7" class="py-6 text-center text-xs font-bold text-slate-400">لا يوجد معلمون مسجلون حالياً.</td></tr>';
+        } else {
+          tchBody.innerHTML = state.teachers
+            .map((t) => {
+              const clsNames = (t.classIds || [])
+                .map((cid) => state.classes.find((c) => c.id === cid)?.name)
+                .filter(Boolean)
+                .join("، ");
+              return `
+                <tr class="hover:bg-slate-50">
+                  <td class="py-3 px-4 font-extrabold text-slate-900">${escapeHtml(t.name)}</td>
+                  <td class="py-3 px-4 text-xs font-bold text-emerald-800">${escapeHtml(t.subject)}</td>
+                  <td class="py-3 px-4 text-xs font-semibold text-slate-600">${escapeHtml(clsNames || "غير محدد")}</td>
+                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-800" dir="ltr">${escapeHtml(t.username)}</td>
+                  <td class="py-3 px-4 text-xs text-slate-600" dir="ltr">${t.email ? escapeHtml(t.email) : '<span class="text-slate-400 italic">غير مسجل</span>'}</td>
+                  <td class="py-3 px-4 text-xs text-slate-600" dir="ltr">${t.phone ? escapeHtml(t.phone) : '<span class="text-slate-400 italic">غير مسجل</span>'}</td>
+                  <td class="py-3 px-4 text-left">
+                    <div class="inline-flex items-center gap-1.5">
+                      <button type="button" data-act="edit-teacher" data-id="${escapeHtml(t.id)}" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">تعديل</button>
+                      <button type="button" data-act="delete-teacher" data-id="${escapeHtml(t.id)}" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700">حذف</button>
+                    </div>
+                  </td>
+                </tr>`;
+            })
+            .join("");
+        }
+
+        // جدول الطلاب للإدارة
+        const stuBody = document.getElementById("adminStudentsTableBody");
+        if (!state.students.length) {
+          stuBody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-xs font-bold text-slate-400">لا يوجد طلاب مسجلون حالياً.</td></tr>';
+        } else {
+          stuBody.innerHTML = state.students
+            .map((s) => {
+              const cls = state.classes.find((c) => c.id === s.classId);
+              return `
+                <tr class="hover:bg-slate-50">
+                  <td class="py-3 px-4 font-extrabold text-slate-900">${escapeHtml(s.name)}</td>
+                  <td class="py-3 px-4 text-xs font-bold text-emerald-800">${escapeHtml(cls ? cls.name : "غير محدد")}</td>
+                  <td class="py-3 px-4 font-mono text-xs font-bold text-slate-800" dir="ltr">${escapeHtml(s.username)}</td>
+                  <td class="py-3 px-4 text-xs text-slate-600" dir="ltr">${s.email ? escapeHtml(s.email) : '<span class="text-slate-400 italic">غير مسجل</span>'}</td>
+                  <td class="py-3 px-4 text-left">
+                    <div class="inline-flex items-center gap-1.5">
+                      <button type="button" data-act="edit-student" data-id="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">تعديل</button>
+                      <button type="button" data-act="delete-student" data-id="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700">حذف</button>
+                    </div>
+                  </td>
+                </tr>`;
+            })
+            .join("");
+        }
+      }
+
+      function renderAll() {
+        renderStats();
+        renderFilterOptions();
+        renderClassesSection();
+        renderRankingsSection();
+        renderAdminAccountsTables();
+      }
+
+      // ================= تحميل الموقع المستقل للمشاركة =================
+
+      document.getElementById("btnDownloadStandalone").addEventListener("click", () => {
+        try {
+          const serializedState = JSON.stringify(state).replace(/</g, "\\u003c");
+          let fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+          fullHtml = fullHtml.replace(
+            /const EMBEDDED_INITIAL_DATA = [^;]*;/,
+            `const EMBEDDED_INITIAL_DATA = ${serializedState};`
+          );
+          const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "ibn-kathir-school.html";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast("تم تحميل ملف الموقع المستقل مع بياناتك");
+        } catch (err) {
+          showToast("حدث خطأ أثناء تجهيز الملف", true);
+        }
+      });
+
+      // التهيئة الأولية
+      renderAll();
+    })();
+  </script>
+
+</body></html>
